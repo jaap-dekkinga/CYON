@@ -10,6 +10,8 @@
 		CE56AAF52FD992540048E0C4 /* FeedKit in Frameworks */ = {isa = PBXBuildFile; productRef = CE56AAF42FD992540048E0C4 /* FeedKit */; };
 		CE56AAF72FD992540048E0C4 /* XMLKit in Frameworks */ = {isa = PBXBuildFile; productRef = CE56AAF62FD992540048E0C4 /* XMLKit */; };
 		CE56AAFA2FD9926B0048E0C4 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = CE56AAF92FD9926B0048E0C4 /* Alamofire */; };
+		CE7E0B022FDA0000000A0001 /* TuneURL.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = CE7E0B012FDA0000000A0001 /* TuneURL.xcframework */; };
+		CE7E0B032FDA0000000A0001 /* TuneURL.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = CE7E0B012FDA0000000A0001 /* TuneURL.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -36,6 +38,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
+				CE7E0B032FDA0000000A0001 /* TuneURL.xcframework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -46,6 +49,7 @@
 		CE7FFD752FD5C1D0002322FF /* CYON.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CYON.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE7FFD822FD5C1D2002322FF /* CYONTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CYONTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE7FFD8C2FD5C1D2002322FF /* CYONUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CYONUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CE7E0B012FDA0000000A0001 /* TuneURL.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = TuneURL.xcframework; path = Dependencies/TuneURL.xcframework; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -79,6 +83,7 @@
 				CE56AAFA2FD9926B0048E0C4 /* Alamofire in Frameworks */,
 				CE56AAF72FD992540048E0C4 /* XMLKit in Frameworks */,
 				CE56AAF52FD992540048E0C4 /* FeedKit in Frameworks */,
+				CE7E0B022FDA0000000A0001 /* TuneURL.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -124,6 +129,7 @@
 		CEDCD81F2FD83B3B009F8545 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				CE7E0B012FDA0000000A0001 /* TuneURL.xcframework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -139,6 +145,7 @@
 				CE7FFD722FD5C1D0002322FF /* Frameworks */,
 				CE7FFD732FD5C1D0002322FF /* Resources */,
 				CEDCD8292FD83B4B009F8545 /* Embed Frameworks */,
+				CE7E0B042FDA0000000A0001 /* Verify Embedded Frameworks */,
 			);
 			buildRules = (
 			);
@@ -146,7 +153,6 @@
 			);
 			fileSystemSynchronizedGroups = (
 				CE7FFD772FD5C1D0002322FF /* CYON */,
-				CE7FFD9F2FD5C1E4002322FF /* Dependencies */,
 			);
 			name = CYON;
 			packageProductDependencies = (
@@ -275,6 +281,29 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		CE7E0B042FDA0000000A0001 /* Verify Embedded Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/TuneURL.framework/TuneURL",
+			);
+			name = "Verify Embedded Frameworks";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nFW=\"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/TuneURL.framework/TuneURL\"\nif [ ! -f \"$FW\" ]; then\n  echo \"error: TuneURL.framework is not embedded in ${WRAPPER_NAME}. The app will crash at launch (dyld: Library not loaded). Set TuneURL.xcframework to Embed & Sign.\"\n  exit 1\nfi\necho \"TuneURL.framework is embedded: $FW\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		CE7FFD712FD5C1D0002322FF /* Sources */ = {
@@ -441,7 +470,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = WTT6YX6D4Z;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -455,7 +484,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dekidea.CYON;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -474,7 +503,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = WTT6YX6D4Z;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -490,7 +519,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dekidea.CYON;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -508,11 +537,11 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = WTT6YX6D4Z;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dekidea.CYONTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -530,11 +559,11 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = WTT6YX6D4Z;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dekidea.CYONTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -551,10 +580,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = WTT6YX6D4Z;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dekidea.CYONUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -571,10 +600,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 27;
 				DEVELOPMENT_TEAM = WTT6YX6D4Z;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dekidea.CYONUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
