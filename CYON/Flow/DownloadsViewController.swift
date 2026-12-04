@@ -45,6 +45,20 @@ class DownloadsViewController: BaseTableViewController {
 
 	// MARK: - UITableViewDelegate
 
+	override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+		tableView.deselectRow(at: indexPath, animated: true)
+		let downloads = DownloadCache.shared.userDownloads
+		guard (indexPath.row < downloads.count) else {
+			return
+		}
+
+		// play the selected download
+		Player.shared.playList = downloads
+		Player.shared.currentPlaylistIndex = indexPath.row
+		Player.shared.setPlayerItem(downloads[indexPath.row])
+		Player.shared.maximizePlayer()
+	}
+
 	override func tableView(_ tableView: UITableView, editActionsForRowAt indexPath: IndexPath) -> [UITableViewRowAction]? {
 		let playerItem = DownloadCache.shared.userDownloads[indexPath.row]
 		let downloadAction = UITableViewRowAction(style: .normal, title: "Delete") {

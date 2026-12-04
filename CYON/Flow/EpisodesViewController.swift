@@ -120,6 +120,7 @@ class EpisodesViewController: BaseTableViewController {
 	// MARK: - UITableViewDelegate
 
 	override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+		tableView.deselectRow(at: indexPath, animated: true)
 		// safety check
 		guard let podcast = self.podcast, (indexPath.row < playerItems.count) else {
 			return

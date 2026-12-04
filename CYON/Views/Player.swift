@@ -514,9 +514,10 @@ class Player: UIViewController {
 	func setPlayerItem(_ newPlayerItem: PlayerItem, startTime: Double = 0.0) {
 		// check for a new player item
 		if (playerItem == newPlayerItem) {
-			// same item -- skip to the time
+			// same item -- skip to the time and resume, like selecting any other item
 			currentStartTime = startTime
 			player.seek(to: CMTime(seconds: currentStartTime, preferredTimescale: Int32(NSEC_PER_SEC)))
+			player.play()
 			return
 		}
 

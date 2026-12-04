@@ -81,34 +81,19 @@ class InterestViewController: UIViewController {
 
 		switch (tuneURL.type) {
 
-			case "coupon":
-				// TODO: save the coupon
-				break
-
-			case "open_page":
-				// open web page
-				if let itemURL = URL(string: tuneURL.info) {
-					UIApplication.shared.open(itemURL, options: [:], completionHandler: nil)
-				}
+			case "coupon", "open_page", "poll":
+				// open the linked page (coupons and polls are hosted web pages)
+				open(webURL(from: tuneURL.info))
 
 			case "phone":
-				// TODO: open the phone number url
-//				if let phoneURL = tuneURL.phoneURL {
-//					UIApplication.shared.open(phoneURL, options: [:], completionHandler: nil)
-//				}
-				break
-
-			case "poll":
-				// TODO: add polls
-				break
+				open(contactURL(scheme: "tel", from: tuneURL.info))
 
 			case "sms":
-				// TODO: open message panel
-				break
+				open(contactURL(scheme: "sms", from: tuneURL.info))
 
 			case "save_page":
-				// TODO: find out how this should work
-				break
+				// bookmark this moment of the episode
+				Player.shared.bookmark(nil)
 
 			default:
 				break
@@ -118,32 +103,60 @@ class InterestViewController: UIViewController {
 		self.dismiss(animated: true, completion: nil)
 	}
 
+	private func open(_ url: URL?) {
+		guard let url else {
+			NSLog("[CYON-TURL] no valid url for action \(tuneURL?.type ?? "")")
+			return
+		}
+		UIApplication.shared.open(url, options: [:], completionHandler: nil)
+	}
+
+	/// The TuneURL info as a web page url, or nil when it is not one.
+	private func webURL(from info: String) -> URL? {
+		guard let url = URL(string: info.trimmingCharacters(in: .whitespacesAndNewlines)),
+			  let scheme = url.scheme?.lowercased(),
+			  (scheme == "http" || scheme == "https") else {
+			return nil
+		}
+		return url
+	}
+
+	/// A tel: or sms: url for the phone number in the TuneURL info.
+	private func contactURL(scheme: String, from info: String) -> URL? {
+		let number = info.filter { $0.isNumber || $0 == "+" }
+		guard !number.isEmpty else {
+			return nil
+		}
+		return URL(string: "\(scheme):\(number)")
+	}
+
 	private func setupTuneURL(_ tuneURL: TuneURL.Match) {
 		// setup the action message
 		var actionMessage = ""
 
 		switch (tuneURL.type) {
-			case "coupon":
-				actionMessage = "Tap to Save Coupon"
-				webView.isHidden = true
-
-			case "open_page":
-				actionMessage = "Tap to Open"
-				if let url = URL(string: tuneURL.info) {
+			case "coupon", "open_page", "poll":
+				switch tuneURL.type {
+					case "coupon": actionMessage = "Tap to Get Coupon"
+					case "poll": actionMessage = "Tap to Vote"
+					default: actionMessage = "Tap to Open"
+				}
+				if let url = webURL(from: tuneURL.info) {
 					webView.load(URLRequest(url: url))
+				} else {
+					webView.isHidden = true
 				}
 
 			case "phone":
 				actionMessage = "Tap to Call Now"
 				webView.isHidden = true
 
-			case "poll":
-				webView.isHidden = true
-
 			case "save_page":
-				actionMessage = "Save bookmark for \(tuneURL.info)?"
-				if let url = URL(string: tuneURL.info) {
+				actionMessage = "Tap to Bookmark This Moment"
+				if let url = webURL(from: tuneURL.info) {
 					webView.load(URLRequest(url: url))
+				} else {
+					webView.isHidden = true
 				}
 
 			case "sms":
