@@ -183,6 +183,7 @@ class Player: UIViewController {
 
 		setupFullPlayer()
 		setupMiniPlayer()
+		setupAccessibilityLabels()
 
 		NotificationCenter.default.addObserver(self, selector: #selector(playerStalled), name: NSNotification.Name.AVPlayerItemPlaybackStalled, object: nil)
 		setupAudioPlayback()
@@ -192,6 +193,20 @@ class Player: UIViewController {
 			commandCenter.nextTrackCommand: nextTrack,
 			commandCenter.previousTrackCommand: previousTrack
 		])
+	}
+
+	/// Without explicit labels VoiceOver reads the image asset names (e.g. "Player Love Inactive").
+	private func setupAccessibilityLabels() {
+		backButton.accessibilityLabel = "Back 10 seconds"
+		forwardButton.accessibilityLabel = "Forward 10 seconds"
+		miniForwardButton.accessibilityLabel = "Forward 10 seconds"
+		playButton.accessibilityLabel = "Play or pause"
+		miniPlayButton.accessibilityLabel = "Play or pause"
+		bookmarkButton.accessibilityLabel = "Bookmark this moment"
+		dismissButton.accessibilityLabel = "Minimize player"
+		likeButton.accessibilityLabel = "Like"
+		dislikeButton.accessibilityLabel = "Dislike"
+		loveButton.accessibilityLabel = "Love"
 	}
 
 	private func setupFullPlayer() {
@@ -537,7 +552,7 @@ class Player: UIViewController {
 		miniAuthorLabel.text = newPlayerItem.displayAuthor
 
 		// update the episode artwork
-		if let episodeImageURL = newPlayerItem.episode.artwork {
+		if let episodeImageURL = newPlayerItem.displayArtwork {
 			miniEpisodeImage.downloadImage(url: episodeImageURL)
 			episodeImage.downloadImage(url: episodeImageURL)
 		} else {
@@ -636,7 +651,7 @@ class Player: UIViewController {
 
 		// load the podcast image
 		let tempIv = UIImageView()
-		tempIv.downloadImage(url: playerItem.episode.artwork ?? "") { (image) in
+		tempIv.downloadImage(url: playerItem.displayArtwork ?? "") { (image) in
 			if let image = image {
 				let artwork = MPMediaItemArtwork(boundsSize: image.size, requestHandler: { (_) -> UIImage in
 					return image

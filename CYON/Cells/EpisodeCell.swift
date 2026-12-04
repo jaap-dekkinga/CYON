@@ -31,8 +31,7 @@ class EpisodeCell: UITableViewCell {
 				timeLabel.text = ""
 				descriptionLabel.text = ""
 			}
-			if let imageURL = playerItem?.episode.artwork,
-			   (imageURL.isEmpty == false) {
+			if let imageURL = playerItem?.displayArtwork {
 				episodeImage.downloadImage(url: imageURL)
 			} else {
 				episodeImage.image = UIImage(named: "blankPodcast")

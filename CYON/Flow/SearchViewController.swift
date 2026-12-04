@@ -107,7 +107,6 @@ extension SearchViewController: UISearchBarDelegate {
 			searchController.dismiss(animated: true, completion: nil)
 			return
 		}
-		#endif
 		// --- Debug shortcut: type "ashford" to start the CYOA test story ---
 		if let text = searchBar.text?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(), text == "ashford" {
 			NSLog("[CYON-CYOA] SEARCH SHORTCUT triggered — starting \(Self.cyoaTestStartURL.lastPathComponent)")
@@ -116,6 +115,7 @@ extension SearchViewController: UISearchBarDelegate {
 			searchController.dismiss(animated: true, completion: nil)
 			return
 		}
+		#endif
 		// --- End debug shortcut ---
 
 		self.podcasts = []

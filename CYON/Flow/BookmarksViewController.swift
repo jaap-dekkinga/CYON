@@ -54,6 +54,10 @@ class BookmarksViewController: BaseTableViewController {
 		return TextTableViewHeader(text: "You have not bookmarked any episodes.")
 	}
 
+	override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+		return Bookmarks.shared.bookmarks.isEmpty ? 250.0 : 0.0
+	}
+
 	// MARK: - UITableViewDelegate
 
 	override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {

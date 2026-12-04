@@ -38,8 +38,13 @@ class EpisodesViewController: BaseTableViewController {
 	}
 
 	fileprivate func addLoader() {
+		// center on the visible area: the table's content area has no size while it is empty
+		activity.translatesAutoresizingMaskIntoConstraints = false
 		view.addSubview(activity)
-		activity.fillSuperview()
+		NSLayoutConstraint.activate([
+			activity.centerXAnchor.constraint(equalTo: tableView.frameLayoutGuide.centerXAnchor),
+			activity.centerYAnchor.constraint(equalTo: tableView.frameLayoutGuide.centerYAnchor),
+		])
 		activity.startAnimating()
 	}
 
