@@ -14,6 +14,7 @@ class FavoritesViewController: BaseCollectionViewController, UICollectionViewDel
 	fileprivate let headerId = "FavoritesHeader"
 	fileprivate let padding: CGFloat = 12.0
 	fileprivate let spacing: CGFloat = 12.0
+	fileprivate let maxTileWidth: CGFloat = 240.0
 
 	// MARK: - UIViewController
 
@@ -90,8 +91,18 @@ class FavoritesViewController: BaseCollectionViewController, UICollectionViewDel
 	}
 
 	func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
-		let width = ((view.frame.width - (2.0 * padding + spacing)) / 2.0)
+		// two columns on iPhone, more on wider screens (iPad, landscape) so tiles stay a sensible size
+		let available = collectionView.bounds.width - (2.0 * padding)
+		let columns = max(2, floor((available + spacing) / (maxTileWidth + spacing)))
+		let width = floor((available - (columns - 1) * spacing) / columns)
 		return CGSize(width: width, height: (width + 38.0))
+	}
+
+	override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+		super.viewWillTransition(to: size, with: coordinator)
+		coordinator.animate(alongsideTransition: { [weak self] _ in
+			self?.collectionView.collectionViewLayout.invalidateLayout()
+		})
 	}
 
 }

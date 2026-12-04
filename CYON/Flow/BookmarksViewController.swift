@@ -47,7 +47,24 @@ class BookmarksViewController: BaseTableViewController {
 		return Bookmarks.shared.bookmarks.count
 	}
 
+	override func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+		guard Bookmarks.shared.bookmarks.isEmpty else {
+			return nil
+		}
+		return TextTableViewHeader(text: "You have not bookmarked any episodes.")
+	}
+
+	override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+		return Bookmarks.shared.bookmarks.isEmpty ? 250.0 : 0.0
+	}
+
 	// MARK: - UITableViewDelegate
+
+	override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+		tableView.deselectRow(at: indexPath, animated: true)
+		// play from the bookmarked time, same as the row's play button
+		(tableView.cellForRow(at: indexPath) as? BookmarkCell)?.play(tableView)
+	}
 
 	override func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
 		// setup the delete action

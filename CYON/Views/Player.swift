@@ -95,6 +95,11 @@ class Player: UIViewController {
 
 	// test aid: shows what the TuneURL scan of the current episode found
 	private let scanStatusLabel = PaddedLabel()
+	#if DEBUG
+	private static let showsScanStatus = true
+	#else
+	private static let showsScanStatus = false
+	#endif
 
 	private var activeTuneURL: TuneURL.Match? {
 		didSet {
@@ -178,6 +183,7 @@ class Player: UIViewController {
 
 		setupFullPlayer()
 		setupMiniPlayer()
+		setupAccessibilityLabels()
 
 		NotificationCenter.default.addObserver(self, selector: #selector(playerStalled), name: NSNotification.Name.AVPlayerItemPlaybackStalled, object: nil)
 		setupAudioPlayback()
@@ -187,6 +193,20 @@ class Player: UIViewController {
 			commandCenter.nextTrackCommand: nextTrack,
 			commandCenter.previousTrackCommand: previousTrack
 		])
+	}
+
+	/// Without explicit labels VoiceOver reads the image asset names (e.g. "Player Love Inactive").
+	private func setupAccessibilityLabels() {
+		backButton.accessibilityLabel = "Back 10 seconds"
+		forwardButton.accessibilityLabel = "Forward 10 seconds"
+		miniForwardButton.accessibilityLabel = "Forward 10 seconds"
+		playButton.accessibilityLabel = "Play or pause"
+		miniPlayButton.accessibilityLabel = "Play or pause"
+		bookmarkButton.accessibilityLabel = "Bookmark this moment"
+		dismissButton.accessibilityLabel = "Minimize player"
+		likeButton.accessibilityLabel = "Like"
+		dislikeButton.accessibilityLabel = "Dislike"
+		loveButton.accessibilityLabel = "Love"
 	}
 
 	private func setupFullPlayer() {
@@ -273,10 +293,12 @@ class Player: UIViewController {
 	}
 
 	private func showScanStatus(_ text: String, hideAfter seconds: Double?) {
+		NSLog("[CYON-TURL] scan status: \(text)")
+		// test aid only: match percentages are not meant for listeners or App Review
+		guard Self.showsScanStatus else { return }
 		scanStatusLabel.text = text
 		scanStatusLabel.isHidden = false
 		scanStatusLabel.alpha = 1
-		NSLog("[CYON-TURL] scan status: \(text)")
 		guard let seconds else { return }
 		let shown = text
 		DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { [weak self] in
@@ -507,9 +529,10 @@ class Player: UIViewController {
 	func setPlayerItem(_ newPlayerItem: PlayerItem, startTime: Double = 0.0) {
 		// check for a new player item
 		if (playerItem == newPlayerItem) {
-			// same item -- skip to the time
+			// same item -- skip to the time and resume, like selecting any other item
 			currentStartTime = startTime
 			player.seek(to: CMTime(seconds: currentStartTime, preferredTimescale: Int32(NSEC_PER_SEC)))
+			player.play()
 			return
 		}
 
@@ -529,7 +552,7 @@ class Player: UIViewController {
 		miniAuthorLabel.text = newPlayerItem.displayAuthor
 
 		// update the episode artwork
-		if let episodeImageURL = newPlayerItem.episode.artwork {
+		if let episodeImageURL = newPlayerItem.displayArtwork {
 			miniEpisodeImage.downloadImage(url: episodeImageURL)
 			episodeImage.downloadImage(url: episodeImageURL)
 		} else {
@@ -628,7 +651,7 @@ class Player: UIViewController {
 
 		// load the podcast image
 		let tempIv = UIImageView()
-		tempIv.downloadImage(url: playerItem.episode.artwork ?? "") { (image) in
+		tempIv.downloadImage(url: playerItem.displayArtwork ?? "") { (image) in
 			if let image = image {
 				let artwork = MPMediaItemArtwork(boundsSize: image.size, requestHandler: { (_) -> UIImage in
 					return image

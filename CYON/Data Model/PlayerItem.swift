@@ -24,6 +24,12 @@ struct PlayerItem: Codable, Equatable {
 		return podcast.title
 	}
 
+	/// The episode artwork, falling back to the show artwork when the feed has none for the episode.
+	var displayArtwork: String? {
+		let candidates = [episode.artwork ?? "", podcast.largeArtwork, podcast.artwork]
+		return candidates.first { $0.isEmpty == false }
+	}
+
 	var displayTitle: String {
 		return episode.title
 	}
