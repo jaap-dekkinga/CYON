@@ -77,7 +77,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 	    Detector.setTrigger(url)
 	    NSLog("[CYON-TURL] setTrigger returned")
 	
-	    // SELF-TEST: scan the trigger sound file itself.
+	    #if DEBUG
+	    // SELF-TEST: scan the trigger sound file itself (debug builds only, keeps launch light).
 	    let start = CFAbsoluteTimeGetCurrent()
 	    NSLog("[CYON-TURL] SELF-TEST START scanning \(url.lastPathComponent)")
 	    Detector.processAudio(for: url) { matches in
@@ -87,5 +88,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 	            NSLog("[CYON-TURL]   SELF-TEST match[\(i)] time=\(m.time)s matchPct=\(m.matchPercentage)")
 	        }
 	    }
+	    #endif
 	}
 }

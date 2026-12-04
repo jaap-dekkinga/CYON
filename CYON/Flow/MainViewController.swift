@@ -27,6 +27,7 @@ class MainViewController: UITabBarController {
 		// UITabBarController load its view while the storyboard is still decoding it,
 		// which crashes with "Could not load NIB in bundle".
 		useClassicTabBarOnPad()
+		hideUnfinishedTabs()
 		setupPlayer()
 	}
 
@@ -48,6 +49,15 @@ class MainViewController: UITabBarController {
 	}
 
 	// MARK: - Private
+
+	/// The Settings tab only holds two switches that are not implemented yet.
+	/// App Review rejects controls that do nothing (Guideline 2.1), so keep it out of the tab bar until they work.
+	private func hideUnfinishedTabs() {
+		viewControllers = viewControllers?.filter { controller in
+			let root = (controller as? UINavigationController)?.viewControllers.first ?? controller
+			return !(root is SettingsViewController)
+		}
+	}
 
 	/// iPadOS 18 shows a floating tab bar at the top in regular width. The player is built
 	/// around a bottom tab bar, so keep the classic one on iPad.

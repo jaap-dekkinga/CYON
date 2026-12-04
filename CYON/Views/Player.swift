@@ -95,6 +95,11 @@ class Player: UIViewController {
 
 	// test aid: shows what the TuneURL scan of the current episode found
 	private let scanStatusLabel = PaddedLabel()
+	#if DEBUG
+	private static let showsScanStatus = true
+	#else
+	private static let showsScanStatus = false
+	#endif
 
 	private var activeTuneURL: TuneURL.Match? {
 		didSet {
@@ -273,10 +278,12 @@ class Player: UIViewController {
 	}
 
 	private func showScanStatus(_ text: String, hideAfter seconds: Double?) {
+		NSLog("[CYON-TURL] scan status: \(text)")
+		// test aid only: match percentages are not meant for listeners or App Review
+		guard Self.showsScanStatus else { return }
 		scanStatusLabel.text = text
 		scanStatusLabel.isHidden = false
 		scanStatusLabel.alpha = 1
-		NSLog("[CYON-TURL] scan status: \(text)")
 		guard let seconds else { return }
 		let shown = text
 		DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { [weak self] in

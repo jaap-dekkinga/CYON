@@ -94,6 +94,7 @@ class SearchViewController: BaseTableViewController {
 extension SearchViewController: UISearchBarDelegate {
 
 	func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
+		#if DEBUG
 		// --- Debug shortcut: type "repo" to play a bundled test file ---
 		if let text = searchBar.text?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(), text == "repo" {
 			guard let url = Bundle.main.url(forResource: Self.debugTestFile, withExtension: "wav") else {
@@ -106,6 +107,7 @@ extension SearchViewController: UISearchBarDelegate {
 			searchController.dismiss(animated: true, completion: nil)
 			return
 		}
+		#endif
 		// --- Debug shortcut: type "ashford" to start the CYOA test story ---
 		if let text = searchBar.text?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(), text == "ashford" {
 			NSLog("[CYON-CYOA] SEARCH SHORTCUT triggered — starting \(Self.cyoaTestStartURL.lastPathComponent)")
